@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <style>
+   
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+   
+    .converter {
+      background: #ffffff;
+      color: #333;
+      border-radius: 18px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      width: 360px;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .converter:hover {
+      transform: scale(1.03);
+    }
+
+    .converter h1 {
+      margin-bottom: 20px;
+      color: #7b2cbf; 
+      font-size: 1.9rem;
+    }
+
+    
+    input[type="number"] {
+      padding: 12px;
+      width: 80%;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #bbb;
+      outline: none;
+      font-size: 1rem;
+      text-align: center;
+      transition: 0.3s;
+      background: #f9f9f9;
+    }
+
+    input[type="number"]:focus {
+      border-color: #7b2cbf;
+      box-shadow: 0 0 10px rgba(123,44,191,0.3);
+    }
+
+   
+    select {
+      padding: 12px;
+      width: 85%;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 1px solid #bbb;
+      font-size: 1rem;
+      outline: none;
+      background: #f9f9f9;
+      transition: 0.3s;
+    }
+
+    select:focus {
+      border-color: #7b2cbf;
+      box-shadow: 0 0 10px rgba(123,44,191,0.3);
+    }
+
+    button {
+      background: #06d6a0; 
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #04b388;
+      transform: translateY(-2px);
+    }
+
+    
+    .result {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #7b2cbf; 
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease-in-out;
+    }
+
+    .result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="converter">
+    <h1>Temperature Converter</h1>
+    <input type="number" id="tempInput" placeholder="Enter temperature">
+    <br>
+    <select id="unitSelect">
+      <option value="celsius">Celsius (°C)</option>
+      <option value="fahrenheit">Fahrenheit (°F)</option>
+      <option value="kelvin">Kelvin (K)</option>
+    </select>
+    <br>
+    <button onclick="convertTemp()">Convert</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function convertTemp() {
+      const input = document.getElementById("tempInput").value;
+      const unit = document.getElementById("unitSelect").value;
+      const resultDiv = document.getElementById("result");
+
+      if (input === "" || isNaN(input)) {
+        resultDiv.textContent = "⚠ Please enter a valid number!";
+        resultDiv.classList.add("show");
+        return;
+      }
+
+      let temp = parseFloat(input);
+      let celsius, fahrenheit, kelvin;
+
+      if (unit === "celsius") {
+        celsius = temp;
+        fahrenheit = (temp * 9/5) + 32;
+        kelvin = temp + 273.15;
+      } else if (unit === "fahrenheit") {
+        celsius = (temp - 32) * 5/9;
+        fahrenheit = temp;
+        kelvin = celsius + 273.15;
+      } else if (unit === "kelvin") {
+        celsius = temp - 273.15;
+        fahrenheit = (celsius * 9/5) + 32;
+        kelvin = temp;
+      }
+
+      resultDiv.innerHTML = `
+        Converted Values: <br>
+        <strong>${celsius.toFixed(2)} °C</strong><br>
+        <strong>${fahrenheit.toFixed(2)} °F</strong><br>
+        <strong>${kelvin.toFixed(2)} K</strong>
+      `;
+
+      resultDiv.classList.add("show");
+    }
+  </script>
+
+</body>
+</html>
